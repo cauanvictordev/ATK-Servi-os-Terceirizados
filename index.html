@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ATK Serviços Terceirizados</title>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root {
+  --primary:#0A3D62;
+  --accent:#C9A24D;
+  --dark:#0B0F14;
+}
+
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+  font-family: system-ui, sans-serif;
+  background:#051622;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* NAVBAR */
+nav {
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:100;
+  padding:20px;
+  transition:.3s;
+}
+nav.scrolled {
+  background:#fff;
+  color:#000;
+  box-shadow:0 10px 30px rgba(0,0,0,.1);
+  padding:10px 20px;
+}
+
+.nav-inner {
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo { font-weight:900; line-height:1; }
+.logo small { font-size:10px; letter-spacing:.3em; opacity:.7; }
+
+/* MENU DESKTOP */
+.menu {
+  display:flex;
+  gap:24px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.2em;
+}
+.menu a { text-decoration:none; color:inherit; }
+.menu a:hover { color:var(--accent); }
+
+/* BOTÃO MOBILE */
+.menu-toggle {
+  display:none;
+  background:none;
+  border:none;
+  color:inherit;
+  cursor:pointer;
+  z-index:101;
+}
+
+.btn {
+  background:var(--accent);
+  color:#000;
+  padding:10px 24px;
+  border-radius:999px;
+  font-weight:900;
+  font-size:11px;
+  letter-spacing:.2em;
+  text-decoration:none;
+}
+
+/* RESPONSIVIDADE (Celulares e Tablets) */
+@media (max-width: 768px) {
+  .menu-toggle { display: block; }
+  
+  .menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    height: 100vh;
+    background: var(--dark);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: 0.4s;
+    color: #fff !important;
+  }
+
+  .menu.active { right: 0; }
+  .menu a { font-size: 18px; }
+  .nav-inner .btn { display: none; } /* Esconde o botão no topo no mobile */
+}
+
+/* HERO E CONTEÚDO */
+.hero { min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; }
+.hero h1 { font-size:clamp(2rem,8vw,5rem); font-weight:900; line-height:.9; }
+.text-accent { color:var(--accent); }
+
+.services { background:#fff; color:#000; padding:60px 20px; }
+.grid { max-width:1200px; margin:auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+.card { padding:30px; border-radius:15px; background:#f9fafb; border:1px solid #eee; text-align:center; }
+
+.cta { background:var(--primary); padding:60px 20px; text-align:center; }
+footer { background:var(--dark); padding:30px; text-align:center; font-size:10px; color:#9ca3af; }
+</style>
+</head>
+
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="logo">ATK<br><small>Serviços Terceirizados</small></div>
+    
+    <button class="menu-toggle" id="menu-btn">
+      <i data-lucide="menu" id="menu-icon"></i>
+    </button>
+
+    <div class="menu" id="nav-menu">
+      <a href="#">Início</a>
+      <a href="#">Serviços</a>
+      <a href="#">Sobre</a>
+      <a href="#">Contato</a>
+    </div>
+
+    <a class="btn" href="https://wa.me/554888326016" target="_blank">ORÇAMENTO</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>EFICIÊNCIA QUE<br><span class="text-accent">CONSTRÓI O FUTURO.</span></h1>
+    <p style="margin:20px 0; color:#9ca3af;">Planejamento estratégico para empresas em 2026.</p>
+    <a class="btn" href="https://wa.me/554888326016">SOLICITAR PROPOSTA</a>
+  </div>
+</section>
+
+<section class="services">
+  <div class="grid">
+    <div class="card"><i data-lucide="shield-check" style="color:var(--accent)"></i><h4>Limpeza Técnica</h4></div>
+    <div class="card"><i data-lucide="users" style="color:var(--accent)"></i><h4>Segurança 24h</h4></div>
+    <div class="card"><i data-lucide="clock" style="color:var(--accent)"></i><h4>Manutenção</h4></div>
+    <div class="card"><i data-lucide="briefcase" style="color:var(--accent)"></i><h4>Facilities</h4></div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>CONTINUIDADE GARANTIDA</h2>
+  <br>
+  <a class="btn" href="https://wa.me/554888326016">FALAR COM CONSULTOR</a>
+</section>
+
+<footer>© 2026 ATK SERVIÇOS TERCEIRIZADOS</footer>
+
+<script>
+lucide.createIcons();
+
+const nav = document.getElementById('navbar');
+const menuBtn = document.getElementById('menu-btn');
+const navMenu = document.getElementById('nav-menu');
+const menuIcon = document.getElementById('menu-icon');
+
+// Efeito de Scroll
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Abrir/Fechar Menu Mobile
+menuBtn.addEventListener('click', () => {
+  navMenu.classList.toggle('active');
+  
+  // Troca o ícone entre Menu e X
+  const isOpened = navMenu.classList.contains('active');
+  menuIcon.setAttribute('data-lucide', isOpened ? 'x' : 'menu');
+  lucide.createIcons();
+});
+
+// Fecha o menu ao clicar em um link
+document.querySelectorAll('.menu a').forEach(link => {
+  link.addEventListener('click', () => {
+    navMenu.classList.remove('active');
+    menuIcon.setAttribute('data-lucide', 'menu');
+    lucide.createIcons();
+  });
+});
+</script>
+
+</body>
+</html>
